@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff8fab" />
+  <title>ふたりのつぶやき</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%9E%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- オンボーディング画面 -->
+    <section id="screen-onboarding" class="screen">
+      <div class="hero">
+        <div class="hero-emoji">💞</div>
+        <h1>ふたりのつぶやき</h1>
+        <p class="tagline">
+          言いにくいちょっとした不満を、やわらかく呟いて。<br />
+          直接言わなくても、相手にそっと伝わります。
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab active" data-tab="create">部屋を作る</button>
+          <button class="tab" data-tab="join">相手の部屋に入る</button>
+        </div>
+
+        <div class="tab-panel" data-panel="create">
+          <label>あなたのお名前</label>
+          <input id="create-name" type="text" placeholder="例：はると" maxlength="20" />
+          <button id="btn-create" class="primary">ふたりの部屋を作る</button>
+          <p class="hint">作成後にコードが出ます。それを相手に共有してください。</p>
+        </div>
+
+        <div class="tab-panel hidden" data-panel="join">
+          <label>あなたのお名前</label>
+          <input id="join-name" type="text" placeholder="例：めい" maxlength="20" />
+          <label>ルームコード（6文字）</label>
+          <input id="join-code" type="text" placeholder="例：AB3K7P" maxlength="6" class="code-input" />
+          <button id="btn-join" class="primary">この部屋に入る</button>
+        </div>
+        <p id="onboarding-error" class="error hidden"></p>
+      </div>
+      <p class="footnote">不満は相手を責めるためではなく、もっと心地よく過ごすためのヒントです🌱</p>
+    </section>
+
+    <!-- メイン画面 -->
+    <section id="screen-main" class="screen hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="logo">💞 ふたりのつぶやき</span>
+        </div>
+        <div class="topbar-right">
+          <button id="btn-share" class="ghost" title="コードを共有">🔑 <span id="room-code"></span></button>
+          <button id="btn-leave" class="ghost" title="退出">↩︎</button>
+        </div>
+      </header>
+
+      <div id="partner-banner" class="partner-banner hidden"></div>
+
+      <div class="stats" id="stats"></div>
+
+      <!-- 投稿フォーム -->
+      <div class="composer card">
+        <textarea id="post-text" placeholder="ちょっとした不満を、やさしく呟いてみよう…&#10;例：お皿、できればその日のうちに洗ってくれると嬉しいな" maxlength="500"></textarea>
+        <div class="composer-row">
+          <div class="chips" id="category-chips"></div>
+        </div>
+        <div class="composer-row">
+          <div class="level-picker">
+            <span class="level-label">気持ちの大きさ</span>
+            <button class="level-btn active" data-level="1" title="ちょっと">🩷</button>
+            <button class="level-btn" data-level="2" title="まあまあ">💗</button>
+            <button class="level-btn" data-level="3" title="しっかり伝えたい">❤️‍🔥</button>
+          </div>
+          <button id="btn-post" class="primary small">そっと伝える</button>
+        </div>
+        <button id="btn-soften" class="soften-link" type="button">✨ やわらかい言い方にしてみる</button>
+      </div>
+
+      <!-- フィルタ -->
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter active" data-filter="all">すべて</button>
+        <button class="filter" data-filter="from-partner">相手から</button>
+        <button class="filter" data-filter="mine">わたしから</button>
+        <button class="filter" data-filter="open">未対応</button>
+      </div>
+
+      <!-- タイムライン -->
+      <div id="timeline" class="timeline"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-emoji">🌷</div>
+        <p>まだ呟きはありません。<br />小さな気持ちから伝えてみましょう。</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 共有モーダル -->
+  <div id="share-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>相手をこの部屋に招待</h3>
+      <p>このコードを相手に共有してください。相手が「相手の部屋に入る」から入力すると、ふたりの部屋になります。</p>
+      <div class="code-display" id="share-code"></div>
+      <button id="btn-copy" class="primary">コードをコピー</button>
+      <button id="btn-close-share" class="ghost wide">閉じる</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
