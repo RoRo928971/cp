@@ -1,0 +1,15 @@
+{
+  "name": "team-task-manager",
+  "version": "1.0.0",
+  "description": "A lightweight team task management app (Kanban board) with zero external dependencies.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

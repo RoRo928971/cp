@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Task Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>📋 Team Task Manager</h1>
+    <div class="topbar-actions">
+      <select id="filter-assignee" class="filter">
+        <option value="">全員</option>
+      </select>
+      <button id="add-task-btn" class="btn btn-primary">+ タスク追加</button>
+      <button id="manage-members-btn" class="btn">メンバー管理</button>
+    </div>
+  </header>
+
+  <main id="board" class="board">
+    <!-- columns injected by app.js -->
+  </main>
+
+  <!-- Task modal -->
+  <div id="task-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="task-modal-title">タスク追加</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id" />
+        <label>タイトル<span class="req">*</span>
+          <input type="text" id="task-title" required maxlength="200" />
+        </label>
+        <label>説明
+          <textarea id="task-description" rows="3"></textarea>
+        </label>
+        <div class="form-row">
+          <label>ステータス
+            <select id="task-status">
+              <option value="todo">未着手</option>
+              <option value="in_progress">進行中</option>
+              <option value="done">完了</option>
+            </select>
+          </label>
+          <label>優先度
+            <select id="task-priority">
+              <option value="low">低</option>
+              <option value="medium">中</option>
+              <option value="high">高</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>担当者
+            <select id="task-assignee"><option value="">未割り当て</option></select>
+          </label>
+          <label>期限
+            <input type="date" id="task-due" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="delete-task-btn" class="btn btn-danger hidden">削除</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn close-modal">キャンセル</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Members modal -->
+  <div id="members-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>メンバー管理</h2>
+      <ul id="members-list" class="members-list"></ul>
+      <form id="member-form" class="member-form">
+        <input type="text" id="member-name" placeholder="名前" required />
+        <input type="email" id="member-email" placeholder="メール (任意)" />
+        <button type="submit" class="btn btn-primary">追加</button>
+      </form>
+      <div class="modal-actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn close-modal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
